@@ -141,7 +141,7 @@ extern "C" void app_main(void)
       &hpcd_USB_OTG_HS, 256, {usb_otg_hs_ep0_out_buf, usb_otg_hs_ep1_out_buf},
       {{usb_otg_hs_ep0_in_buf, 64},
        {usb_otg_hs_ep1_in_buf, 128},
-       {{usb_otg_hs_ep2_in_buf, 16}, 64}},
+       {{usb_otg_hs_ep2_in_buf, 16}, 16}},
       USB::DeviceDescriptor::PacketSize0::SIZE_64, 0x1D50, 0x6199, 0x200,
       {&usb_otg_hs_strings}, {{&usb_otg_hs_cdc}},
       {reinterpret_cast<void*>(UID_BASE), 12});
