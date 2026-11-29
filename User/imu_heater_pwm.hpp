@@ -33,21 +33,42 @@ class ImuHeaterPWM : public LibXR::PWM
    *                    Maximum valid supply voltage threshold in volts.
    */
   ImuHeaterPWM(LibXR::PWM& pwm, LibXR::ADC& vbat_adc,
-               float resistance_ohm = 47.0f, float max_power_w = 0.5f,
-               float divider_ratio = 11.0f, float min_valid_v = 3.5f,
+               float resistance_ohm = 47.0f, float max_power_w = 0.35f,
+               float divider_ratio = 11.0f, float min_valid_v = 10.0f,
                float max_valid_v = 30.0f)
       : pwm_(pwm),
         vbat_adc_(vbat_adc),
-        resistance_ohm_(resistance_ohm),
-        max_power_w_(max_power_w),
-        divider_ratio_(divider_ratio),
+        resistance_ohm_((std::isfinite(resistance_ohm) && resistance_ohm > 0.0f)
+                            ? resistance_ohm
+                            : 47.0f),
+        max_power_w_((std::isfinite(max_power_w) && max_power_w >= 0.0f)
+                         ? max_power_w
+                         : 0.0f),
+        divider_ratio_((std::isfinite(divider_ratio) && divider_ratio > 0.0f)
+                           ? divider_ratio
+                           : 11.0f),
         min_valid_v_(min_valid_v),
         max_valid_v_(max_valid_v)
   {
+    if (!std::isfinite(resistance_ohm) || resistance_ohm <= 0.0f ||
+        !std::isfinite(max_power_w) || max_power_w < 0.0f ||
+        !std::isfinite(divider_ratio) || divider_ratio <= 0.0f ||
+        !std::isfinite(min_valid_v_) || !std::isfinite(max_valid_v_) ||
+        min_valid_v_ <= 0.0f || max_valid_v_ < min_valid_v_)
+    {
+      config_valid_ = false;
+      max_power_w_ = 0.0f;
+    }
   }
 
   LibXR::ErrorCode SetDutyCycle(float value) override
   {
+    if (!config_valid_)
+    {
+      last_duty_ = 0.0f;
+      return pwm_.SetDutyCycle(0.0f);
+    }
+
     const float v_in = vbat_adc_.Read() * divider_ratio_;
     last_voltage_ = v_in;
 
@@ -72,12 +93,14 @@ class ImuHeaterPWM : public LibXR::PWM
 
   LibXR::ErrorCode Enable() override
   {
+    last_duty_ = 0.0f;
     pwm_.SetDutyCycle(0.0f);
     return pwm_.Enable();
   }
 
   LibXR::ErrorCode Disable() override
   {
+    last_duty_ = 0.0f;
     pwm_.SetDutyCycle(0.0f);
     return pwm_.Disable();
   }
@@ -95,4 +118,5 @@ class ImuHeaterPWM : public LibXR::PWM
   float max_valid_v_;
   float last_voltage_ = 0.0f;
   float last_duty_ = 0.0f;
+  bool config_valid_ = true;
 };
