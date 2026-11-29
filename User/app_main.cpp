@@ -62,8 +62,8 @@ alignas(32) static uint8_t usart3_rx_buf[128] __attribute__((section(".axi_ram")
 alignas(32) static uint8_t usart3_tx_buf[128] __attribute__((section(".axi_ram")));
 alignas(32) static uint8_t usart10_rx_buf[128] __attribute__((section(".axi_ram")));
 alignas(32) static uint8_t usart10_tx_buf[128] __attribute__((section(".axi_ram")));
-alignas(32) static uint8_t usb_otg_hs_ep0_in_buf[32] __attribute__((section(".axi_ram")));
-alignas(32) static uint8_t usb_otg_hs_ep0_out_buf[32]
+alignas(32) static uint8_t usb_otg_hs_ep0_in_buf[64] __attribute__((section(".axi_ram")));
+alignas(32) static uint8_t usb_otg_hs_ep0_out_buf[64]
     __attribute__((section(".axi_ram")));
 alignas(32) static uint8_t usb_otg_hs_ep1_in_buf[128]
     __attribute__((section(".axi_ram")));
@@ -74,6 +74,9 @@ alignas(32) static uint8_t usb_otg_hs_ep2_in_buf[32] __attribute__((section(".ax
 extern "C" void app_main(void)
 {
   /* User Code Begin 2 */
+#ifdef __HAL_DBGMCU_FREEZE_TIM8
+  __HAL_DBGMCU_FREEZE_TIM8();
+#endif
   /* User Code End 2 */
 
   // Timebase and platform
@@ -135,11 +138,11 @@ extern "C" void app_main(void)
                                      USB::Endpoint::EPNumber::EP1,
                                      USB::Endpoint::EPNumber::EP2, 128, 128, 3);
   static STM32USBDeviceOtgHS usb_otg_hs(
-      &hpcd_USB_OTG_HS, 256, {{usb_otg_hs_ep0_out_buf, 8}, usb_otg_hs_ep1_out_buf},
-      {{{usb_otg_hs_ep0_in_buf, 8}, 8},
+      &hpcd_USB_OTG_HS, 256, {usb_otg_hs_ep0_out_buf, usb_otg_hs_ep1_out_buf},
+      {{usb_otg_hs_ep0_in_buf, 64},
        {usb_otg_hs_ep1_in_buf, 128},
        {{usb_otg_hs_ep2_in_buf, 16}, 16}},
-      USB::DeviceDescriptor::PacketSize0::SIZE_8, 0x1D50, 0x6199, 0xF407,
+      USB::DeviceDescriptor::PacketSize0::SIZE_64, 0x1D50, 0x6199, 0x200,
       {&usb_otg_hs_strings}, {{&usb_otg_hs_cdc}},
       {reinterpret_cast<void*>(UID_BASE), 12});
   usb_otg_hs.Init(false);
