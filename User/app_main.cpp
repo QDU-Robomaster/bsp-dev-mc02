@@ -22,6 +22,7 @@
 using namespace LibXR;
 
 /* User Code Begin 1 */
+#include "imu_heater_pwm.hpp"
 /* User Code End 1 */
 
 extern ADC_HandleTypeDef hadc1;
@@ -34,8 +35,8 @@ extern SPI_HandleTypeDef hspi2;
 extern SPI_HandleTypeDef hspi6;
 extern TIM_HandleTypeDef htim1;
 extern TIM_HandleTypeDef htim2;
-extern TIM_HandleTypeDef htim3;
 extern TIM_HandleTypeDef htim4;
+extern TIM_HandleTypeDef htim8;
 extern TIM_HandleTypeDef htim12;
 extern UART_HandleTypeDef huart1;
 extern UART_HandleTypeDef huart2;
@@ -61,8 +62,8 @@ alignas(32) static uint8_t usart3_rx_buf[128] __attribute__((section(".axi_ram")
 alignas(32) static uint8_t usart3_tx_buf[128] __attribute__((section(".axi_ram")));
 alignas(32) static uint8_t usart10_rx_buf[128] __attribute__((section(".axi_ram")));
 alignas(32) static uint8_t usart10_tx_buf[128] __attribute__((section(".axi_ram")));
-alignas(32) static uint8_t usb_otg_hs_ep0_in_buf[32] __attribute__((section(".axi_ram")));
-alignas(32) static uint8_t usb_otg_hs_ep0_out_buf[32]
+alignas(32) static uint8_t usb_otg_hs_ep0_in_buf[64] __attribute__((section(".axi_ram")));
+alignas(32) static uint8_t usb_otg_hs_ep0_out_buf[64]
     __attribute__((section(".axi_ram")));
 alignas(32) static uint8_t usb_otg_hs_ep1_in_buf[128]
     __attribute__((section(".axi_ram")));
@@ -73,6 +74,9 @@ alignas(32) static uint8_t usb_otg_hs_ep2_in_buf[32] __attribute__((section(".ax
 extern "C" void app_main(void)
 {
   /* User Code Begin 2 */
+#ifdef __HAL_DBGMCU_FREEZE_TIM8
+  __HAL_DBGMCU_FREEZE_TIM8();
+#endif
   /* User Code End 2 */
 
   // Timebase and platform
@@ -86,7 +90,7 @@ extern "C" void app_main(void)
   static STM32GPIO LCD_RES(LCD_RES_GPIO_Port, LCD_RES_Pin);
   static STM32GPIO ACC_CS(ACC_CS_GPIO_Port, ACC_CS_Pin);
   static STM32GPIO POWER_24V_2(POWER_24V_2_GPIO_Port, POWER_24V_2_Pin);
-  static STM32GPIO PC14(GPIOC, GPIO_PIN_14);
+  static STM32GPIO POWER_24V_1(POWER_24V_1_GPIO_Port, POWER_24V_1_Pin);
   static STM32GPIO POWER_5V(POWER_5V_GPIO_Port, POWER_5V_Pin);
   static STM32GPIO GYRO_CS(GYRO_CS_GPIO_Port, GYRO_CS_Pin);
   static STM32GPIO ACC_INT(ACC_INT_GPIO_Port, ACC_INT_Pin, EXTI15_10_IRQn);
@@ -108,7 +112,7 @@ extern "C" void app_main(void)
   static STM32PWM pwm_tim12_ch2(&htim12, TIM_CHANNEL_2, false);
   static STM32PWM pwm_tim2_ch1(&htim2, TIM_CHANNEL_1, false);
   static STM32PWM pwm_tim2_ch3(&htim2, TIM_CHANNEL_3, false);
-  static STM32PWM pwm_tim3_ch4(&htim3, TIM_CHANNEL_4, false);
+  static STM32PWM pwm_tim8_ch3n(&htim8, TIM_CHANNEL_3, true);
 
   // SPI, UART, CAN
   static STM32SPI spi2(&hspi2, spi2_rx_buf, spi2_tx_buf, 3);
@@ -134,11 +138,11 @@ extern "C" void app_main(void)
                                      USB::Endpoint::EPNumber::EP1,
                                      USB::Endpoint::EPNumber::EP2, 128, 128, 3);
   static STM32USBDeviceOtgHS usb_otg_hs(
-      &hpcd_USB_OTG_HS, 256, {{usb_otg_hs_ep0_out_buf, 8}, usb_otg_hs_ep1_out_buf},
-      {{{usb_otg_hs_ep0_in_buf, 8}, 8},
+      &hpcd_USB_OTG_HS, 256, {usb_otg_hs_ep0_out_buf, usb_otg_hs_ep1_out_buf},
+      {{usb_otg_hs_ep0_in_buf, 64},
        {usb_otg_hs_ep1_in_buf, 128},
        {{usb_otg_hs_ep2_in_buf, 16}, 16}},
-      USB::DeviceDescriptor::PacketSize0::SIZE_8, 0x1D50, 0x6199, 0xF407,
+      USB::DeviceDescriptor::PacketSize0::SIZE_64, 0x1D50, 0x6199, 0x200,
       {&usb_otg_hs_strings}, {{&usb_otg_hs_cdc}},
       {reinterpret_cast<void*>(UID_BASE), 12});
   usb_otg_hs.Init(false);
@@ -165,7 +169,7 @@ extern "C" void app_main(void)
   XR_REGISTER(LCD_RES, LibXR::GPIO);
   XR_REGISTER(ACC_CS, LibXR::GPIO);
   XR_REGISTER(POWER_24V_2, LibXR::GPIO);
-  XR_REGISTER(PC14, LibXR::GPIO);
+  XR_REGISTER(POWER_24V_1, LibXR::GPIO);
   XR_REGISTER(POWER_5V, LibXR::GPIO);
   XR_REGISTER(GYRO_CS, LibXR::GPIO);
   XR_REGISTER(ACC_INT, LibXR::GPIO);
@@ -183,7 +187,7 @@ extern "C" void app_main(void)
   XR_REGISTER(pwm_tim12_ch2, LibXR::PWM);
   XR_REGISTER(pwm_tim2_ch1, LibXR::PWM);
   XR_REGISTER(pwm_tim2_ch3, LibXR::PWM);
-  XR_REGISTER(pwm_tim3_ch4, LibXR::PWM);
+  XR_REGISTER(pwm_tim8_ch3n, LibXR::PWM);
 
   XR_REGISTER(spi2, LibXR::SPI);
   XR_REGISTER(spi6, LibXR::SPI);
@@ -211,6 +215,8 @@ extern "C" void app_main(void)
   XR_REGISTER(database, LibXR::Database);
 
   /* User Code Begin 3 */
+  static ImuHeaterPWM imu_heater_pwm(pwm_tim8_ch3n, adc1_adc_channel_4);
+  XR_REGISTER(imu_heater_pwm, LibXR::PWM);
   /* User Code End 3 */
   XROBOT_MAIN();
 }
