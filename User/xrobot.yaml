@@ -34,5 +34,20 @@ modules:
           accl_topic_name: "bmi088_accl"
           target_temperature: 45
           task_stack_depth: 2048
+  - module: xrobot-org/TiltAHRS
+    id: ahrs
+    args:
+      - ramfs: ramfs
+      - param:
+          tau_acc: 3.0f
+          gyro_full_scale_dps: 2000.0f
+          enable_zaru: true
+          rest_accl_limit: 0.05f
+          gyro_topic_name: "bmi088_gyro"
+          accl_topic_name: "bmi088_accl"
+          quaternion_topic_name: "ahrs_quaternion"
+          euler_topic_name: "ahrs_euler"
+          gyro_corr_topic_name: ""
+          task_stack_depth: 2048
 settings:
   monitor_sleep_ms: 1000
