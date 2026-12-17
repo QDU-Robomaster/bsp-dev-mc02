@@ -19,12 +19,6 @@ requests:
   ref: same-or-dev
 - id: QDU-Robomaster/RMMotor
   ref: null
-- id: SCNU-Vanguard/AtomCan
-  ref: same-or-dev
-- id: SCNU-Vanguard/AtomUart
-  ref: same-or-dev
-- id: SCNU-Vanguard/G4FricMotor
-  ref: same-or-dev
 - id: SCNU-Vanguard/HalfHelmBase
   ref: same-or-dev
 - id: SCNU-Vanguard/HalfHelmHead
@@ -32,12 +26,6 @@ requests:
 - id: SCNU-Vanguard/NeckGimbal
   ref: same-or-dev
 - id: SCNU-Vanguard/SharedTopicFDCAN
-  ref: same-or-dev
-- id: SCNU-Vanguard/TriFricLauncher
-  ref: same-or-dev
-- id: SCNU-Vanguard/TurtleBase
-  ref: same-or-dev
-- id: SCNU-Vanguard/TurtleHead
   ref: same-or-dev
 - id: SCNU-Vanguard/VanguardDMMotor
   ref: same-or-dev
@@ -124,27 +112,6 @@ modules:
     resolved_ref: master
     ref_kind: branch
     commit: aaa8db0d379874d1f90dfcfde1d4b0bbb9d9a05a
-  SCNU-Vanguard/AtomCan:
-    repo: https://github.com/SCNU-Vanguard/AtomCan.git
-    source: https://scnu-vanguard.github.io/vanguard-modules/index.yaml
-    requested: same-or-dev
-    resolved_ref: master
-    ref_kind: branch
-    commit: 6cccf629cdb3da80b36671d032d4e051edfb4c70
-  SCNU-Vanguard/AtomUart:
-    repo: https://github.com/SCNU-Vanguard/AtomUart.git
-    source: https://scnu-vanguard.github.io/vanguard-modules/index.yaml
-    requested: same-or-dev
-    resolved_ref: master
-    ref_kind: branch
-    commit: 4947b24a0fe0f4cd5675bbe367e40baba2d9fc81
-  SCNU-Vanguard/G4FricMotor:
-    repo: https://github.com/SCNU-Vanguard/G4FricMotor.git
-    source: https://scnu-vanguard.github.io/vanguard-modules/index.yaml
-    requested: same-or-dev
-    resolved_ref: master
-    ref_kind: branch
-    commit: ebd7bb7f2a4b704487b278abde4d36976ec4b905
   SCNU-Vanguard/HalfHelmBase:
     repo: https://github.com/SCNU-Vanguard/HalfHelmBase.git
     source: https://scnu-vanguard.github.io/vanguard-modules/index.yaml
@@ -173,27 +140,6 @@ modules:
     resolved_ref: master
     ref_kind: branch
     commit: 3e57b8eec42e256f2181dfe0e63412c741e4121b
-  SCNU-Vanguard/TriFricLauncher:
-    repo: https://github.com/SCNU-Vanguard/TriFricLauncher.git
-    source: https://scnu-vanguard.github.io/vanguard-modules/index.yaml
-    requested: same-or-dev
-    resolved_ref: master
-    ref_kind: branch
-    commit: 17f6fec8c6b1ccd916b4b7d1458435805c142cfc
-  SCNU-Vanguard/TurtleBase:
-    repo: https://github.com/SCNU-Vanguard/TurtleBase.git
-    source: https://scnu-vanguard.github.io/vanguard-modules/index.yaml
-    requested: same-or-dev
-    resolved_ref: master
-    ref_kind: branch
-    commit: a713b6fe474b2a1e02a794280c1e137f60be3032
-  SCNU-Vanguard/TurtleHead:
-    repo: https://github.com/SCNU-Vanguard/TurtleHead.git
-    source: https://scnu-vanguard.github.io/vanguard-modules/index.yaml
-    requested: same-or-dev
-    resolved_ref: master
-    ref_kind: branch
-    commit: 40e1f6bb37f06539458ff6240194aea1175aeffd
   SCNU-Vanguard/VanguardDMMotor:
     repo: https://github.com/SCNU-Vanguard/VanguardDMMotor.git
     source: https://scnu-vanguard.github.io/vanguard-modules/index.yaml

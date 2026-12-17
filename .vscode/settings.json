@@ -34,4 +34,5 @@
         "--query-driver=${env:CUBE_BUNDLE_PATH}/st-arm-clang/19.1.6+st.9/bin/starm-clang.exe",
         "--query-driver=${env:CUBE_BUNDLE_PATH}/st-arm-clang/19.1.6+st.9/bin/starm-clang++.exe"
     ],
+    "emberprobe.sampleFrequencyHz": 30,
 }

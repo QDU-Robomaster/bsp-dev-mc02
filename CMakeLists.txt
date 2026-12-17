@@ -70,6 +70,19 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
 # Add LibXR
 include(${CMAKE_CURRENT_LIST_DIR}/cmake/LibXR.CMake)
 
+file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/User/xrobot_main.hpp" HELM_GIMBAL_CONFIG
+    REGEX "^// xrobot: config \"helm_gimbal\\.yaml\"$")
+file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/User/xrobot_main.hpp" HELM_CHASSIS_CONFIG
+    REGEX "^// xrobot: config \"helm_chassis\\.yaml\"$")
+if(HELM_CHASSIS_CONFIG)
+    target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
+        $<$<CONFIG:Debug>:ENABLE_CHASSIS_DEBUG>)
+endif()
+if(HELM_GIMBAL_CONFIG)
+    target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
+        $<$<CONFIG:Debug>:ENABLE_GIMBAL_DEBUG>)
+endif()
+
 # Prints the section sizes
 function(print_section_sizes TARGET)
   # Build Events command

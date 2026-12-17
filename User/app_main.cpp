@@ -22,6 +22,9 @@
 using namespace LibXR;
 
 /* User Code Begin 1 */
+#ifdef ENABLE_GIMBAL_DEBUG
+#include "gimbal_debug.hpp"
+#endif
 #include "imu_heater_pwm.hpp"
 /* User Code End 1 */
 
@@ -229,6 +232,9 @@ extern "C" void app_main(void)
   /* User Code Begin 3 */
   static ImuHeaterPWM imu_heater_pwm(pwm_tim8_ch3n, adc1_adc_channel_4);
   XR_REGISTER(imu_heater_pwm, LibXR::PWM);
+#ifdef ENABLE_GIMBAL_DEBUG
+  GimbalDebug::Start();
+#endif
   /* User Code End 3 */
   XROBOT_MAIN();
 }

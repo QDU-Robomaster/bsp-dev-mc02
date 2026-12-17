@@ -144,6 +144,7 @@ modules:
           steer_flip_hyst_rad: 0.08f
           low_speed_deadband: 0.03f
           low_omega_deadband: 0.05f
+          low_omega_hyst: 0.005f
           follow_deadband: 0.03f
           follow_sign: 1.0f
           rotor_omega_rads: 5.0f
@@ -208,6 +209,8 @@ modules:
             pit_yaw_acc: 0.0f
             base_tau: 0.0f
             coupling: false
+            yaw_eso_gain: 0.5f  # 0 仅观测，1 全比例补偿
+            yaw_eso_max: 10.0f  # 比例缩放后对称限幅 (rad/s²)
   - module: SCNU-Vanguard/SharedTopicFDCAN
     id: canfd_bridge
     args:
