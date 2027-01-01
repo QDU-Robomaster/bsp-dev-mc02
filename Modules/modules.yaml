@@ -1,4 +1,4 @@
-xrobot: 1.0.1
+xrobot: 613211fcdf836734859b72ff4f61a81f1ac624e0
 modules:
 - xrobot-org/BuzzerAlarm@same-or-dev
 - xrobot-org/BMI088@same-or-dev
