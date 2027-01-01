@@ -51,3 +51,4 @@ modules:
           task_stack_depth: 2048
 settings:
   monitor_sleep_ms: 1000
+  stoppable: false
