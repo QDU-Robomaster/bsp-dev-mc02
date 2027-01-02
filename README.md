@@ -41,12 +41,12 @@ The configuration format is described in the [XRobot documentation](https://xrob
 
 ## 3. 构建 / Build
 
-构建使用 CMake、Ninja 和 ST 的 `starm-clang` 工具链（STM32CubeCLT 或 VS Code STM32Cube 扩展提供），`starm-clang` 位于 `PATH` 中。预设使用 `cmake/starm-clang.cmake`（picolibc 配置）。XRobot 为 1.0.0，LibXR CodeGenerator 为 6.0.0，与 `Modules/modules.yaml` 的 `xrobot:` 和 `User/libxr_config.yaml` 的 `generator:` 一致。
+构建使用 CMake、Ninja 和 ST 的 `starm-clang` 工具链（STM32CubeCLT 或 VS Code STM32Cube 扩展提供），`starm-clang` 位于 `PATH` 中。预设使用 `cmake/starm-clang.cmake`（picolibc 配置）。XRobot 为 1.0.2，LibXR CodeGenerator 为 6.0.2，与 `Modules/modules.yaml` 的 `xrobot:` 和 `User/libxr_config.yaml` 的 `generator:` 一致。
 
 ```bash
 git clone --recursive https://github.com/QDU-Robomaster/bsp-dev-mc02.git
 cd bsp-dev-mc02
-pip install xrobot==1.0.0 libxr==6.0.0
+pip install xrobot==1.0.2 libxr==6.0.2
 xrobot setup
 cmake --preset Debug
 cmake --build --preset Debug
@@ -58,7 +58,7 @@ cmake --build --preset Debug
 
 `.github/workflows/xrobot_stm32.yml` 调用 XRobot 仓库中的共享工作流 `bsp-stm32-ci.yml`，写出工程名 `CtrBoard-H7_ALL` 和构建类型 `Debug`，构建默认配置的固件；推送到 master（打下一个补丁号标签）或推送 `v*` 标签时发布该固件。共享工作流的检查项与发布的文件见 [BSP CI](https://xrobot.work/docs/proj_man/proj-man-ci#bsp-ci)。
 
-Building uses CMake, Ninja and ST's `starm-clang` toolchain (provided by STM32CubeCLT or the VS Code STM32Cube extension), with `starm-clang` on `PATH`. The presets use `cmake/starm-clang.cmake` (picolibc configuration). XRobot is 1.0.0 and the LibXR CodeGenerator is 6.0.0, matching `xrobot:` in `Modules/modules.yaml` and `generator:` in `User/libxr_config.yaml`.
+Building uses CMake, Ninja and ST's `starm-clang` toolchain (provided by STM32CubeCLT or the VS Code STM32Cube extension), with `starm-clang` on `PATH`. The presets use `cmake/starm-clang.cmake` (picolibc configuration). XRobot is 1.0.2 and the LibXR CodeGenerator is 6.0.2, matching `xrobot:` in `Modules/modules.yaml` and `generator:` in `User/libxr_config.yaml`.
 
 `xrobot setup` fetches the Modules, checks the configurations and generates `User/xrobot_main.hpp`. The CMake presets are `Debug` and `Release`, and the output is `build/<preset>/CtrBoard-H7_ALL.elf`; without a build type, `CMakeLists.txt` uses `Debug`. The application code is optimized with `-Og` in Debug and `-Os` in Release, set by `LIBXR_OPT_DEBUG` and `LIBXR_OPT_RELEASE` in the "Project settings" block at the top of `cmake/LibXR.CMake`; what each setting applies to is described in [LibXR.CMake](https://xrobot.work/en/docs/code_gen/stm32#libxrcmake).
 

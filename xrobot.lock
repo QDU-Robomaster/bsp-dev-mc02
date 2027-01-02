@@ -5,6 +5,8 @@ requests:
   ref: same-or-dev
 - id: xrobot-org/BuzzerAlarm
   ref: same-or-dev
+- id: xrobot-org/TiltAHRS
+  ref: same-or-dev
 modules:
   xrobot-org/BMI088:
     repo: https://github.com/xrobot-org/BMI088.git
@@ -12,11 +14,18 @@ modules:
     requested: same-or-dev
     resolved_ref: dev
     ref_kind: branch
-    commit: e4e64d705f5b61685e629a91e123ad2febe75fc7
+    commit: 20153763f1ca35cf4a06f631405a0913ca8712c0
   xrobot-org/BuzzerAlarm:
     repo: https://github.com/xrobot-org/BuzzerAlarm.git
     source: https://xrobot.work/xrobot-modules/index.yaml
     requested: same-or-dev
-    resolved_ref: master
+    resolved_ref: dev
     ref_kind: branch
     commit: a7c17cf7b1d10409848c32bd420cb393515e7f27
+  xrobot-org/TiltAHRS:
+    repo: https://github.com/xrobot-org/TiltAHRS.git
+    source: https://xrobot.work/xrobot-modules/index.yaml
+    requested: same-or-dev
+    resolved_ref: dev
+    ref_kind: branch
+    commit: 119430a61fe2b3413a449538f78e7ffaae680fc0
